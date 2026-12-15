@@ -1474,5 +1474,28 @@ const _seedL=seed;seed=function(){_seedL();seedLister()};seedLister();
 const _r9b=resetAll;resetAll=function(){_r9b();seedLister();if(X.role=='lister')switchRole('buyer',1);M.render()};
 flowListX.push(['Become a lister',[['lapply','Apply to list (any user)']]]);
 
+/* ===== Crypto-only listings (USDT / USDC), AED prices auto-converted ===== */
+function cOnly(id){const a=lot(id);return !!(a&&a.cryptoOnly)}
+const CO_NOTE=id=>`<div class="card" style="padding:12px 14px;margin:0 0 12px;background:#ECFDF5;box-shadow:none;font-size:12.5px"><b style="color:#047857">Crypto-only property</b><div style="color:#475569">The lister accepts USDT or USDC only. Prices stay in AED and are converted automatically at the live rate (1 USDT ≈ AED ${FX}).</div></div>`;
+function stripFiat(h,id){const t=document.createElement('div');t.innerHTML=h;t.querySelectorAll('.li').forEach(li=>{const o=li.getAttribute('onclick')||'',ic=li.querySelector('.ic');const bt=((li.querySelector('b')||{}).textContent||'').trim();if(/'AED'/.test(o)||/fiatdep/.test(o)||(ic&&ic.textContent.trim()=='د.إ')||/bank transfer/i.test(li.textContent)||/^AED\b/.test(bt))li.remove()});t.querySelectorAll('.card').forEach(c=>{if(!c.children.length&&!c.textContent.trim())c.remove()});t.querySelectorAll('.lbl').forEach(l=>{if(/bank transfer/i.test(l.textContent))l.remove()});let s=t.innerHTML;let k=s.indexOf('<div class="lbl" style="margin-left:0">Pay from');if(k<0)k=s.indexOf('<div class="lbl" style="margin-left:0">Pay the final');return k>0?s.slice(0,k)+CO_NOTE(id)+s.slice(k):s.replace('<div class="pad">','<div class="pad">'+CO_NOTE(id))}
+const _depC=S_deposit;S_deposit=function(P,id){const r=_depC(P,id);if(cOnly(id)&&/Pay from your BoliID Wallet/.test(r.html))r.html=stripFiat(r.html,id);return r};
+const _resC=S_result;S_result=function(P,id){const r=_resC(P,id);if(cOnly(id)&&/Pay the final amount/.test(r.html))r.html=stripFiat(r.html,id);return r};
+const _pdC=payDep;payDep=function(P,id,tok,net,amt){if(cOnly(id)&&tok=='AED')return PH(P).toast('Crypto only','<div style="opacity:.8;font-size:12.5px">This property accepts USDT or USDC</div>',ic.alert);return _pdC(P,id,tok,net,amt)};
+const _pbC=payBalance;payBalance=function(id,tok){if(cOnly(id)&&tok=='AED')return X.toast('Crypto only','<div style="opacity:.8;font-size:12.5px">Pay the balance in USDT or USDC</div>',ic.alert);return _pbC(id,tok)};
+/* property file + cards */
+const _fileC=S_file;S_file=function(P,id){const r=_fileC(P,id);if(cOnly(id))r.html=r.html.replace(/(<div class="kvr"><span>Deposit<\/span>)/,`<div class="kvr"><span>Payment</span><b style="color:#047857">Crypto only · USDT / USDC</b></div>$1`).replace(/(<div class="lbl">)/,`<div style="margin:0 18px 10px"><span class="tag" style="background:#ECFDF5;color:#047857">₮ Crypto-only property · AED prices auto-converted</span></div>$1`);return r};
+const _homeC=S_home;S_home=function(P){const r=_homeC(P);S.lots.filter(a=>a.cryptoOnly).forEach(a=>{r.html=r.html.replace(new RegExp('(#'+a.id+' · [^<]*)'),'$1 · <b style="color:#047857">₮ Crypto only</b>')});return r};
+/* listing form option */
+const _ssC=X.opts.screens.ssubmit;X.opts.screens.ssubmit=()=>{const r=_ssC();r.html=r.html.replace('<label class="fld"><span>Building</span>',`<label class="fld"><span>Payments accepted</span><select id="spay" style="height:50px;border-radius:14px;border:1.5px solid #E2E9E5;padding:0 12px;font-size:15px;width:100%"><option value="all">AED + crypto (all buyers)</option><option value="crypto">Crypto only · USDT / USDC</option></select></label><label class="fld"><span>Building</span>`);return r};
+const _spC=submitProp;submitProp=function(){const v=(document.getElementById('spay')||{}).value,n=S.subs.length;_spC();if(S.subs.length>n&&v=='crypto'){S.subs[0].cryptoOnly=1;api('out','listing.payment_mode',{building:S.subs[0].bld,mode:'crypto_only',assets:['USDT','USDC']})}};
+const _apC=approveSub;approveSub=function(i){const s=S.subs[i];_apC(i);if(s.cryptoOnly&&s.lot){lot(s.lot).cryptoOnly=1;emit()}};
+const _acC=authChecks;authChecks=function(s){const c=_acC(s);if(s.cryptoOnly)c.splice(c.length-1,0,['crypto','Crypto-only payments (USDT / USDC) confirmed with the lister']);return c};
+const _rsC=reviewSub;reviewSub=function(i){_rsC(i);const s=S.subs[i],m=document.querySelector('.mmodal .sub');if(m&&!m.dataset.c){m.dataset.c=1;m.innerHTML+=` · payments: <b style="color:${s.cryptoOnly?'#047857':'inherit'}">${s.cryptoOnly?'Crypto only (USDT / USDC)':'AED + crypto'}</b>`}};
+const _bidsC=MV.bids;MV.bids=()=>{let h=_bidsC();S.lots.filter(a=>a.cryptoOnly).forEach(a=>{h=h.replace('#'+a.id+' · '+a.area+' · listed by',`<span class="st" style="background:#ECFDF5;color:#047857">₮ Crypto only</span> #${a.id} · ${a.area} · listed by`)});return h};
+const _accC=MV.accounts;MV.accounts=()=>{let h=_accC();S.subs.forEach((s,i)=>{if(s.cryptoOnly)h=h.replace(`<button class="mb sm grn" onclick="reviewSub(${i})">`,`<span class="st" style="background:#ECFDF5;color:#047857">₮ Crypto only</span><button class="mb sm grn" onclick="reviewSub(${i})">`)});return h};
+function seedC(){const a=lot(1189);if(a)a.cryptoOnly=1;const d=S.subs.find(s=>s.id=='subdev');if(d)d.cryptoOnly=1}
+const _seedC=seed;seed=function(){_seedC();seedC()};seedC();
+const _rC=resetAll;resetAll=function(){_rC();seedC();M.render()};
+
 document.getElementById('wm').innerHTML=WORD('#0D2F6E',18);document.getElementById('wm2').innerHTML=WORD('#0D2F6E',16);document.getElementById('mlogo').src=ALOGO;
 </script></body></html>
