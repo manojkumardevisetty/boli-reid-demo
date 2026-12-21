@@ -259,7 +259,6 @@ body,button,input,select,textarea{font-family:'Outfit',system-ui,sans-serif!impo
 .mside{background:#01654B!important}.mside button{color:#CDE9DA!important}.mside button.on{background:#21B268!important;color:#fff!important}.mside h6{color:#8FC9AA!important}
 .chip.on{background:#21B268!important;color:#fff!important}
 .tag.g,.st.g{background:#E3F6EC!important;color:#006948!important}
-.nav button.on, .nav button.on span{color:#21B268!important}
 .ic{color:#006948}
 
 /* Premium minimal app */
@@ -282,10 +281,11 @@ body,button,input,select,textarea{font-family:'Outfit',system-ui,sans-serif!impo
 .phone .kvr{border-bottom-color:#F1F3F1;padding:12px 0}
 .phone .kvr span{color:#7D8781}
 .phone .kvr b{font-weight:600;color:#111A15}
-.phone .nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(16,27,22,.08);border:1px solid #EEF1EE;height:66px;border-radius:24px}
-.phone .nav button{color:#9AA39E;font-weight:500}
-.phone .nav button.on{color:#01654B!important}
-.phone .nav button.on svg{color:#21B268}
+.phone .nav{background:#01654B;border:0;height:68px;border-radius:26px;box-shadow:0 14px 30px rgba(1,101,75,.32);padding:0 8px}
+.phone .nav{gap:4px}.phone .nav button{flex:1;max-width:74px;white-space:nowrap;letter-spacing:-.1px;color:rgba(255,255,255,.62)!important;font-weight:500;font-size:10px;width:auto;padding:8px 0 7px;border-radius:18px;transition:background .2s,color .2s}
+.phone .nav button svg{width:21px;height:21px}
+.phone .nav button.on{background:#D0F700!important;color:#01654B!important;font-weight:700}
+.phone .nav .mid,.phone .nav .mid.on{background:#21B268!important;color:#fff!important;border:4px solid #F7F8F6;box-shadow:0 8px 18px rgba(0,0,0,.22)}
 .phone .seg{background:#EFF2EF}
 .phone .fld input,.phone .fld select,.phone .fld textarea{border:1px solid #E1E6E2!important;border-radius:12px!important;background:#fff}
 .phone .toast{background:#111A15;border-radius:16px}
@@ -298,8 +298,6 @@ body,button,input,select,textarea{font-family:'Outfit',system-ui,sans-serif!impo
 .mb.pri,.mb.grn{background:#21B268!important;border-color:#21B268!important;color:#fff!important}
 .tabs button.on{background:#21B268!important}
 .mside{background:#01654B!important}.mside button.on{background:#D0F700!important;color:#01654B!important}.mside button.on svg{color:#01654B!important}
-.phone .nav button.on svg{color:#21B268}
-.phone .nav button.on::after{content:"";display:block;width:16px;height:3px;border-radius:3px;background:#D0F700;margin-top:2px}
 .phone .chip.on{background:#01654B!important;border-color:#01654B}
 .phone .prog i,.prog i{background:linear-gradient(90deg,#97D800,#D0F700)!important}
 .brandtag{background:#D0F700;color:#01654B}
