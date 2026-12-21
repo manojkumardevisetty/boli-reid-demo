@@ -281,11 +281,12 @@ body,button,input,select,textarea{font-family:'Outfit',system-ui,sans-serif!impo
 .phone .kvr{border-bottom-color:#F1F3F1;padding:12px 0}
 .phone .kvr span{color:#7D8781}
 .phone .kvr b{font-weight:600;color:#111A15}
-.phone .nav{left:0!important;right:0!important;bottom:0!important;height:84px!important;background:#fff!important;border:0!important;border-top:1px solid #EDF1EE!important;border-radius:0!important;box-shadow:0 -6px 20px rgba(1,60,40,.06)!important;padding:8px 6px 22px!important;align-items:flex-start!important;gap:0!important}
-.phone .nav button,.phone .nav .mid,.phone .nav .mid.on{flex:1;max-width:none;height:auto;width:auto;margin:0!important;padding:0!important;gap:4px;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;color:#5E6B65!important;font-weight:500;font-size:10.5px;white-space:nowrap;letter-spacing:-.1px;justify-content:flex-start}
-.phone .nav button svg{width:21px;height:21px;color:#01654B;padding:5px 18px;border-radius:999px;box-sizing:content-box;transition:background .2s}
-.phone .nav button.on{color:#01654B!important;font-weight:700}
-.phone .nav button.on svg{background:#D0F700;color:#01654B}
+.phone .nav{left:18px!important;right:18px!important;bottom:20px!important;height:64px!important;border-radius:999px!important;background:rgba(255,255,255,.58)!important;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 12px 32px rgba(1,40,28,.18),0 2px 6px rgba(1,40,28,.06),inset 0 1px 0 rgba(255,255,255,.95)!important;padding:0 8px!important;align-items:center!important;justify-content:space-around!important;gap:0!important}
+.phone .nav button,.phone .nav .mid,.phone .nav .mid.on{flex:1;max-width:none;height:56px;width:auto;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:999px!important;color:#01654B!important;font-size:0!important;justify-content:center;align-items:center}
+.phone .nav button span{display:none!important}
+.phone .nav button svg{width:22px;height:22px;color:#01654B;padding:11px;border-radius:50%;box-sizing:content-box;transition:background .25s,box-shadow .25s,transform .25s}
+.phone .nav button:active svg{transform:scale(.92)}
+.phone .nav button.on svg{background:#D0F700;color:#01654B;box-shadow:0 6px 14px rgba(151,216,0,.45),inset 0 1px 0 rgba(255,255,255,.6)}
 .phone .seg{background:#EFF2EF}
 .phone .fld input,.phone .fld select,.phone .fld textarea{border:1px solid #E1E6E2!important;border-radius:12px!important;background:#fff}
 .phone .toast{background:#111A15;border-radius:16px}
