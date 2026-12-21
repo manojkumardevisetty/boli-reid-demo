@@ -47,8 +47,8 @@ input,select,textarea{font:inherit;color:inherit}
 .page.noNav{padding-bottom:30px}
 .fadein{animation:fi .28s ease}@keyframes fi{from{opacity:0;transform:translateX(14px)}}
 /* themes */
-.th-boli{--p:#22AE68;--p2:#1C9A5B;--pd:#13824C;--pl:#E9F7EF;--acc:#22AE68;--bg2:#EEF4FB;--ff:'Plus Jakarta Sans',sans-serif;--card:#fff;--grad:linear-gradient(135deg,#2F8CFF,#1C9A5B)}
-.th-reid{--p:#22AE68;--p2:#1C9A5B;--pd:#13824C;--pl:#E9F7EF;--acc:#22AE68;--bg2:#EEF4FB;--ff:'Plus Jakarta Sans',sans-serif;--card:#fff;--grad:linear-gradient(135deg,#2F8CFF,#1C9A5B)}
+.th-boli{--p:#22AE68;--p2:#1C9A5B;--pd:#13824C;--pl:#E9F7EF;--acc:#22AE68;--bg2:#EEF4FB;--ff:'Plus Jakarta Sans',sans-serif;--card:#fff;--grad:linear-gradient(135deg,#1C9A5B,#1C9A5B)}
+.th-reid{--p:#22AE68;--p2:#1C9A5B;--pd:#13824C;--pl:#E9F7EF;--acc:#22AE68;--bg2:#EEF4FB;--ff:'Plus Jakarta Sans',sans-serif;--card:#fff;--grad:linear-gradient(135deg,#1C9A5B,#1C9A5B)}
 .scr{font-family:var(--ff);color:#0F1E17}
 .hdr{display:flex;align-items:center;gap:12px;padding:6px 18px 12px}
 .hdr h2{font-size:21px;font-weight:700;flex:1;letter-spacing:-.2px}
@@ -261,6 +261,36 @@ body,button,input,select,textarea{font-family:'Poppins',system-ui,sans-serif!imp
 .tag.g,.st.g{background:#E3F6EC!important;color:#13824C!important}
 .nav button.on, .nav button.on span{color:#22AE68!important}
 .ic{color:#13824C}
+
+/* Premium minimal app */
+.phone .scr{--bg2:#F7F8F6;--pl:#EEF6F1;--pd:#0E3B2A;--grad:linear-gradient(150deg,#145C40 0%,#0E3B2A 55%,#0A2C1F 100%);background:#F7F8F6}
+.phone .scr, .phone .scr *{-webkit-font-smoothing:antialiased}
+.phone .card{box-shadow:none!important;border:1px solid #ECEFEC;border-radius:18px}
+.phone .li{padding:15px 16px;border-bottom:1px solid #F1F3F1}
+.phone .li:last-child{border-bottom:0}
+.phone .li .ic,.phone .ic{background:#fff!important;border:1px solid #E6EAE7;color:#0E3B2A!important;border-radius:12px;width:36px;height:36px}
+.phone .t b{font-weight:600;letter-spacing:-.1px;color:#111A15}
+.phone .t small{color:#7D8781}
+.phone h2{font-weight:600;letter-spacing:-.4px;font-size:20px}
+.phone .lbl{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:#111A15;margin:26px 18px 10px}
+.phone .btn{height:50px;border-radius:14px!important;font-weight:600;font-size:15px;letter-spacing:.1px;background:#0E3B2A;box-shadow:0 6px 16px rgba(14,59,42,.18)}
+.phone .btn.ghost{background:#fff!important;color:#0E3B2A!important;border:1px solid #DCE3DE!important;box-shadow:none}
+.phone .btn:active{transform:scale(.98)}
+.phone .chip{box-shadow:none;border:1px solid #E6EAE7;font-weight:500;color:#2C3A33}
+.phone .chip.on{border-color:#0E3B2A;background:#0E3B2A!important}
+.phone .tag{font-weight:600;letter-spacing:.1px}
+.phone .kvr{border-bottom-color:#F1F3F1;padding:12px 0}
+.phone .kvr span{color:#7D8781}
+.phone .kvr b{font-weight:600;color:#111A15}
+.phone .nav{background:rgba(255,255,255,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(16,27,22,.08);border:1px solid #EEF1EE;height:66px;border-radius:24px}
+.phone .nav button{color:#9AA39E;font-weight:500}
+.phone .nav button.on{color:#0E3B2A!important}
+.phone .nav button.on svg{color:#22AE68}
+.phone .seg{background:#EFF2EF}
+.phone .fld input,.phone .fld select,.phone .fld textarea{border:1px solid #E1E6E2!important;border-radius:12px!important;background:#fff}
+.phone .toast{background:#111A15;border-radius:16px}
+.phone .empty{color:#8A938E}
+.phone .hdr{padding:8px 18px 14px}
 .brandtag{background:#22AE68;color:#fff;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin-left:8px}
 </style></head><body>
 <div class="shell-top"><div class="in">
@@ -778,7 +808,7 @@ MV.files=MV.listings;
 MV.lot=()=>{const a=lot(M.lot);if(!a)return MV.listings();const fn=[['Viewed',a.views],['Saved',a.watch],['Asked',qN(a)],['Ready to bid',readyN(a)+Math.round(a.watch*.18)],['Bid',biddersN(a)]];const mx=Math.max(1,...fn.map(x=>x[1]));const tb=M.lt||'Engagement';
  const aud=BUY.map(P=>{const u=U(P),r=rd(P,a.id).filter(x=>x[4]).length;return {P,u,saved:u.watch.has(a.id),views:(a.vb||{})[P]||0,r,st:stateOf(P,a)}});
  let body='';
- if(tb=='Engagement')body=`<div class="mg g21"><div class="mc"><h5>Buyer funnel <span style="text-transform:none;letter-spacing:0;font-weight:500">live</span></h5>${fn.map(([l,v])=>`<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between;font-size:13px"><b>${l}</b><span>${fmt(v)}</span></div><div style="height:10px;background:#F1F7F3;border-radius:9px;margin-top:4px"><div style="height:100%;width:${Math.max(2,v/mx*100)}%;background:linear-gradient(90deg,#2F8CFF,#22AE68);border-radius:9px"></div></div></div>`).join('')}
+ if(tb=='Engagement')body=`<div class="mg g21"><div class="mc"><h5>Buyer funnel <span style="text-transform:none;letter-spacing:0;font-weight:500">live</span></h5>${fn.map(([l,v])=>`<div style="margin-bottom:10px"><div class="row" style="justify-content:space-between;font-size:13px"><b>${l}</b><span>${fmt(v)}</span></div><div style="height:10px;background:#F1F7F3;border-radius:9px;margin-top:4px"><div style="height:100%;width:${Math.max(2,v/mx*100)}%;background:linear-gradient(90deg,#1C9A5B,#22AE68);border-radius:9px"></div></div></div>`).join('')}
   <div style="font-size:12px;color:#64748B;margin-top:6px">Views from the Boli app. Return visits on saved listings: ${S.returns.X+S.returns.R}.</div></div>
   <div class="mc"><h5>Send an update to followers</h5><label class="mf"><span>Message (shows in buyers’ Updates)</span><textarea id="bc">Viewing slots added: Saturday 11:00–13:00. Book through Messages.</textarea></label><label class="mf"><span>Audience</span><select id="bca"><option>Everyone who saved this (${a.watch})</option><option>Buyers who are ready to bid</option><option>Buyers who bid</option></select></label><button class="mb pri" onclick="broadcast(${a.id})">Send update</button><p style="font-size:11.5px;color:#64748B;margin-top:8px">Only confirmed facts. Buyers control non-essential updates.</p></div></div>
   <div class="mc"><h5>Known buyers on this listing</h5><table class="t"><tr><th>Buyer</th><th>Channel</th><th>Views</th><th>Saved</th><th>Readiness</th><th>Status</th><th></th></tr>${aud.map(x=>`<tr><td><b>${x.u.name}</b><div style="font-size:11.5px;color:#64748B">${x.u.handle}</div></td><td>${x.u.app}</td><td>${x.views}</td><td>${x.saved?'<span class="st g">Yes</span>':'—'}</td><td>${x.r}/6</td><td><span class="st ${({Leading:'g',Outbid:'r','Ready to bid':'b',Pending:'o'})[x.st]||'k'}">${x.st}</span></td><td><button class="mb sm" onclick="M.th='${x.P}';M.go('msgs')">Message</button></td></tr>`).join('')}<tr><td colspan="7" style="color:#64748B;font-size:12px">+ ${a.watch-aud.filter(x=>x.saved).length} more buyers from Boli’s audience (aggregated)</td></tr></table></div>`;
